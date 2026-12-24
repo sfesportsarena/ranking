@@ -1,7 +1,11 @@
 var NEW_ID = '1qWL2e9pcrC2qAZ9Mu3mIGerNRKlTI9t5I1VWQ1Tyd_k';
 var SRC_ID = '1YEhhiSg-77N-lb517S94-tbsTGIrbHomoCs3-eDYMcM';
 var SRC_TAB = 'POINT TABLE';
-var WEBHOOK = 'https://discord.com/api/webhooks/1567786622987145357/o3ZD6Dk5khFyISdbh2YuMux85XJyNfIa4yX3cROIE17PGyk7GAnwBGpJOaP61nUAUV5y';
+function getDiscordWebhook_() {
+  var url = PropertiesService.getScriptProperties().getProperty('DISCORD_WEBHOOK_URL');
+  if (!url) throw new Error('Set DISCORD_WEBHOOK_URL in Script Properties.');
+  return url;
+}
 var TZ = 'Asia/Dhaka';
 var CUTOFF_HOUR = 6;
 var AUTO_POST = true;

@@ -76,9 +76,13 @@ function setup() {
                                                                                                                                 }
 
                                                                                                                                 function onTick(e) {
-                                                                                                                                  var r = e.range;
-                                                                                                                                    var sh = r.getSheet();
-                                                                                                                                      if (sh.getName() != 'CONTROL' || r.getColumn() != 1 || r.getValue() !== true) return;
+  var r = e.range;
+  var sh = r.getSheet();
+  if (sh.getName() == 'OVERALL RANKING' && r.getRow() > 1 && r.getColumn() <= 2) {
+    postDiscordAfterChange_();
+    return;
+  }
+  if (sh.getName() != 'CONTROL' || r.getColumn() != 1 || r.getValue() !== true) return;
                                                                                                                                         var row = r.getRow();
                                                                                                                                           if ([1, 2, 3, 4, 7, 9, 11, 13, 15].indexOf(row) < 0) return;
                                                                                                                                             if (row == 13 && typeof secondUpdate != 'function') {

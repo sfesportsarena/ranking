@@ -46,7 +46,7 @@ function addManual(c) {
                                                                                                                                                                                           }
 
                                                                                                                                                                                               c.getRange('B7:C7').clearContent();
-                                                                                                                                                                                                  return (found ? 'Added ' : 'New team added with ') + pts + ' pts - ' + teamName + ' is now rank ' + rank + ' (' + total + ' pts)';
+                                                                                                                                                                                                  return (found ? 'Added ' : 'New team added with ') + pts + ' pts - ' + teamName + ' is now rank ' + rank + ' (' + total + ' pts)' + postDiscordAfterChange_();
                                                                                                                                                                                                     } finally {
                                                                                                                                                                                                         lock.releaseLock();
                                                                                                                                                                                                           }
@@ -58,7 +58,15 @@ function addManual(c) {
                                                                                                                                                                                                                 return s;
                                                                                                                                                                                                                 }
 
-                                                                                                                                                                                                                function sendDiscord(text) {
+                                                                                                                                                                                                                function postDiscordAfterChange_() {
+  try {
+    return ' + Discord: ' + postDiscord();
+  } catch (err) {
+    return ' + Discord ERROR: ' + err.message;
+  }
+}
+
+function sendDiscord(text) {
   var hook = getDiscordWebhook_();
                                                                                                                                                                                                                   var opt = {
                                                                                                                                                                                                                       method: 'post',

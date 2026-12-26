@@ -38,6 +38,7 @@ function update(mode) {
 
                                                                                                                                                                           var tstr = Utilities.formatDate(new Date(), TZ, 'HH:mm');
                                                                                                                                                                               var logNew = [];
+            var rankingChanged = false;
                                                                                                                                                                                   for (i = 0; i < rows.length; i++) {
                                                                                                                                                                                         var r = rows[i];
                                                                                                                                                                                               var t = hit[i];
@@ -48,7 +49,7 @@ function update(mode) {
                                                                                                                                                                                                                               r[0] = t.name;
                                                                                                                                                                                                                                       r[3] = t.key;
                                                                                                                                                                                                                                             }
-                                                                                                                                                                                                                                                  if (tot != prev) r[6] = now;
+                                                                                                                                                                                                                                                  if (tot != prev) { r[6] = now; rankingChanged = true; }
                                                                                                                                                                                                                                                         r[1] = tot;
                                                                                                                                                                                                                                                               r[4] = base;
                                                                                                                                                                                                                                                                     r[5] = day;
@@ -66,7 +67,7 @@ function update(mode) {
                                                                                                                                                                                                                                                                                                                         writeLog(ss, day, logNew);
 
                                                                                                                                                                                                                                                                                                                             props.setProperty('LAST_HASH', src.hash);
-            var discordStatus = (logNew.length > 0 || fresh.length > 0) ? postDiscordAfterChange_() : '';
+            var discordStatus = (rankingChanged || fresh.length > 0) ? postDiscordAfterChange_() : '';
             return 'Done ' + day + ' - ' + out.length + ' teams' + (src.skipped ? ' (' + src.skipped + ' unnamed skipped)' : '') + discordStatus;
                                                                                                                                                                                                                                                                                                                                   } finally {
                                                                                                                                                                                                                                                                                                                                       lock.releaseLock();
